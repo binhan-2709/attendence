@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Teacher Dashboard</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        .container { display: flex; gap: 20px; }
+        .qr-section { flex: 1; text-align: center; border-right: 2px solid #ddd; }
+        .list-section { flex: 2; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        .btn { padding: 10px 15px; background: #ff4d4d; color: white; text-decoration: none; border-radius: 5px;}
+    </style>
+</head>
+<body>
+    <h1>Class Attendance System</h1>
+    <div class="container">
+        <div class="qr-section">
+            <h2>Scan to Mark Attendance</h2>
+            <img src="/generate_qr" width="300">
+            <p><strong>Link:</strong> {{ link }}</p>
+            <p><em>Note: Students must be on the same Wi-Fi as this computer.</em></p>
+            <br><br>
+            <a href="/reset" class="btn">Reset Attendance Session</a>
+        </div>
+        <div class="list-section">
+            <h2>Live Attendance List</h2>
+            {{ tables[0]|safe }}
+        </div>
+    </div>
+</body>
+</html>
